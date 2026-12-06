@@ -194,8 +194,8 @@ namespace ET.Server
             battleRoom.Phase = ZBBattlePhase.Countdown;
             battleRoom.CountdownFrames = ZBBattleConst.CountdownFrames;
 
-            // 注册映射（Bot PlayerId == -1 时跳过注册，避免字典冲突）
-            self.BattleIdToInstanceId[battleRoom.BattleId] = battleRoom.InstanceId;
+            // 注册映射（Entity.GetChild<T> 按 Entity.Id 查找；Bot PlayerId == -1 时跳过玩家映射避免字典冲突）
+            self.BattleIdToInstanceId[battleRoom.BattleId] = battleRoom.Id;
             self.PlayerToBattleId[host.PlayerId] = battleRoom.BattleId;
             if (guest.PlayerId != -1)
             {

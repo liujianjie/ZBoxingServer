@@ -131,8 +131,8 @@ namespace ET.Server
                 IsReady = false,
             };
 
-            // 注册索引
-            self.RoomIdToInstanceId[room.RoomId] = room.InstanceId;
+            // 注册索引（Entity.GetChild<T> 按 Entity.Id 查找）
+            self.RoomIdToInstanceId[room.RoomId] = room.Id;
             self.PlayerToRoomId[playerId] = room.RoomId;
 
             Log.Info($"[ZBoxing] 创建房间: RoomId={room.RoomId}, 房主={nickname}(ID={playerId})");
